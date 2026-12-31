@@ -1,0 +1,30 @@
+{
+    "version": "0.26.1-downloads.1",
+    "description": "The private YouTube client, with video downloads and an offline library",
+    "homepage": "https://github.com/mouadlotfi/FreeTube",
+    "license": "AGPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/mouadlotfi/FreeTube/releases/download/v0.26.1-downloads.1/freetube-0.26.1-downloads.1-win-x64-portable.7z",
+            "hash": "cce9a7f77f3dd6439f060c987b86004bb9825a991beac1cfbbd6b304deb190d7"
+        }
+    },
+    "shortcuts": [
+        [
+            "FreeTube.exe",
+            "FreeTube"
+        ]
+    ],
+    "checkver": {
+        "github": "https://api.github.com/repos/mouadlotfi/FreeTube/tags",
+        "jsonpath": "$[0].name",
+        "regex": "v([\\w.-]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/mouadlotfi/FreeTube/releases/download/v$version/freetube-$version-win-x64-portable.7z"
+            }
+        }
+    }
+}
